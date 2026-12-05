@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="أنشئ اختبارات عربية من صورك وملفاتك بمساعدة Gemini، ثم حرّر الأسئلة واطبعها.">
+  <title>مِعيار — مولّد الاختبارات الذكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="معيار، الصفحة الرئيسية"><span class="brand-mark">م</span><span><b>مِعيار</b><small>استوديو الاختبارات</small></span></a>
+      <div class="side-label">مساحة العمل</div>
+      <button class="nav-item active" id="nav-new"><span class="nav-icon">✳</span> إنشاء اختبار جديد</button>
+      <button class="nav-item" id="nav-library"><span class="nav-icon">▤</span> مكتبتي <span class="nav-count" id="library-count">0</span></button>
+      <div class="side-label side-label-gap">أدواتك</div>
+      <button class="nav-item" id="nav-key"><span class="nav-icon">⌘</span> إعداد Gemini</button>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">◈</span><div><b>ملفاتك تبقى لك</b><p>يُرسل الملف إلى Gemini عند طلب الإنشاء فقط.</p></div></div>
+        <div class="user-mini"><div class="avatar">م</div><span><b>مساحة شخصية</b><small>نسخة تجريبية</small></span><span class="dots">···</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="القائمة">☰</button><div class="breadcrumb">مساحة العمل <span>/</span> <b id="crumb">اختبار جديد</b></div><div class="top-actions"><span class="status-pill"><i></i> مساحة محلية</span><button class="icon-button" id="help-button" aria-label="المساعدة">؟</button></div></header>
+      <div class="content-wrap">
+        <section class="welcome-row"><div><div class="eyebrow"><span class="sparkle">✳</span> مُصمّم لمعلّمي المستقبل</div><h1>حوّل درسك إلى <span>اختبار جاهز.</span></h1><p class="subhead">ارفع ملفاً أو صورة، ودع Gemini يستخرج المحتوى ويقترح أسئلة قابلة للتعديل.</p></div><div class="step-indicator"><span class="step-dot current">١</span><span class="step-line"></span><span class="step-dot" id="step-two">٢</span><span class="step-text">المصدر <b>←</b> الأسئلة</span></div></section>
+
+        <div class="workspace-grid">
+          <section class="source-panel panel">
+            <div class="panel-heading"><div><span class="section-kicker">الخطوة الأولى</span><h2>أضف مصدرك</h2></div><span class="heading-icon">↥</span></div>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="اختر أو أسقط ملفاً"><input type="file" id="file-input" accept="image/*,.pdf,.txt,.md" hidden><div class="upload-illustration"><span class="file-shape">▧</span><span class="upload-arrow">↑</span></div><h3>اسحب الملف إلى هنا</h3><p>أو <button type="button" class="text-button" id="browse-button">تصفّح الملفات</button></p><div class="file-types"><span>PDF</span><span>JPG</span><span>PNG</span><span>TXT</span></div><small>الحد الأقصى 15 ميغابايت</small></div>
+            <div class="source-divider"><span>أو استخدم</span></div>
+            <div class="source-actions"><button class="source-action" id="camera-button"><span class="action-icon camera-icon">⌾</span><span><b>كاميرا الجهاز</b><small>صوّر صفحة من الدرس</small></span><span class="action-chevron">←</span></button><button class="source-action" id="text-button"><span class="action-icon text-icon">T</span><span><b>لصق نص</b><small>أدخل محتوى الدرس مباشرة</small></span><span class="action-chevron">←</span></button></div>
+            <div class="file-preview" id="file-preview" hidden><div class="file-badge" id="file-badge">PDF</div><div class="file-meta"><b id="file-name"></b><small id="file-size"></small></div><button class="remove-file" id="remove-file" aria-label="إزالة الملف">×</button></div>
+            <div class="text-entry" id="text-entry" hidden><label for="source-text">محتوى الدرس</label><textarea id="source-text" rows="6" placeholder="الصق هنا نص الدرس أو ملخصه..."></textarea><button class="text-button clear-text" id="clear-text">إزالة النص</button></div>
+            <div class="settings-box"><div class="settings-title"><span>⚙</span><b>خصّص اختبارك</b><span class="optional">اختياري</span></div><div class="field-row"><label for="question-count">عدد الأسئلة</label><div class="select-wrap"><select id="question-count"><option value="5">٥ أسئلة</option><option value="10" selected>١٠ أسئلة</option><option value="15">١٥ سؤالاً</option><option value="20">٢٠ سؤالاً</option></select><span>⌄</span></div></div><div class="field-row"><label for="question-type">نوع الأسئلة</label><div class="select-wrap"><select id="question-type"><option value="mixed" selected>متنوّعة</option><option value="mcq">اختيار من متعدد</option><option value="truefalse">صح أو خطأ</option><option value="short">إجابة قصيرة</option></select><span>⌄</span></div></div><div class="field-row"><label for="difficulty">مستوى الصعوبة</label><div class="select-wrap"><select id="difficulty"><option value="balanced" selected>متوازن</option><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">متقدم</option></select><span>⌄</span></div></div></div>
+            <button class="primary-button generate-button" id="generate-button"><span>✳</span> أنشئ الاختبار <span class="button-arrow">←</span></button><p class="hint"><span>✦</span> راجع الأسئلة والإجابات قبل الطباعة أو المشاركة.</p>
+          </section>
+
+          <section class="questions-panel panel" id="questions-panel">
+            <div class="questions-top"><div><span class="section-kicker">الخطوة الثانية</span><h2 id="questions-title">اختبارك يظهر هنا</h2><p id="questions-description">أضف مصدراً وابدأ الإنشاء لتحصل على مسودة قابلة للتحرير.</p></div><div class="questions-tools" id="questions-tools" hidden><button class="tool-button" id="add-question">＋ <span>أضف سؤالاً</span></button><button class="tool-button" id="export-button" title="تنزيل نسخة JSON">↓ <span>تصدير</span></button><button class="tool-button print-button" id="print-button" title="طباعة الاختبار">⎙ <span>طباعة</span></button></div></div>
+            <div class="empty-state" id="empty-state"><div class="empty-art"><div class="paper paper-back"></div><div class="paper paper-front"><i></i><i></i><i></i><b>?</b></div><span class="mini-spark s-one">✳</span><span class="mini-spark s-two">✦</span></div><b>مساحة الاحتمالات</b><p>أسئلتك المُنشأة ستظهر هنا،<br>ويمكنك تعديل كل تفصيل فيها.</p><div class="empty-tags"><span>تحرير</span><span>إضافة</span><span>حذف</span></div></div>
+            <div class="loading-state" id="loading-state" hidden><div class="loader-orbit"><span>✳</span></div><b>نقرأ المصدر ونحضّر الأسئلة...</b><p>قد يستغرق ذلك بضع ثوانٍ</p></div>
+            <div class="question-list" id="question-list"></div>
+            <div class="question-footer" id="question-footer" hidden><span id="question-total"></span><button class="text-button" id="footer-add">＋ أضف سؤالاً آخر</button></div>
+          </section>
+        </div>
+        <footer class="page-footer"><span>صُنع للتعلّم، بعناية <span class="footer-flower">✳</span></span><span>توليد الأسئلة قد يحتاج إلى مراجعة بشرية.</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="key-dialog" class="modal"><form method="dialog" class="modal-card" id="key-form"><button class="modal-close" aria-label="إغلاق">×</button><span class="modal-icon">⌘</span><div class="section-kicker">إعداد لمرة واحدة</div><h2>اربط Gemini</h2><p>أدخل مفتاح Gemini API لتفعيل إنشاء الأسئلة. احصل عليه من Google AI Studio.</p><label for="api-key">مفتاح API</label><div class="key-input-row"><input type="password" id="api-key" placeholder="AIza…" autocomplete="off" dir="ltr"><button type="button" id="toggle-key" aria-label="إظهار المفتاح">◉</button></div><small class="secure-note">يُحفظ المفتاح محلياً في هذا المتصفح فقط، ولا يُرسل إلا مباشرةً إلى Gemini.</small><div class="modal-actions"><button class="secondary-button" value="cancel">لاحقاً</button><button class="primary-button" id="save-key" value="save">حفظ المفتاح</button></div><a class="external-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">فتح Google AI Studio ↗</a></form></dialog>
+
+  <dialog id="camera-dialog" class="modal"><div class="modal-card camera-card"><button class="modal-close" id="close-camera" aria-label="إغلاق">×</button><div class="section-kicker">التقاط المصدر</div><h2>صوّر صفحة الدرس</h2><div class="camera-view"><video id="camera-video" autoplay playsinline></video><div class="camera-placeholder" id="camera-placeholder"><span>⌾</span><p>اسمح بالوصول إلى الكاميرا لالتقاط صورة.</p></div></div><div class="modal-actions"><button class="secondary-button" id="cancel-camera">إلغاء</button><button class="primary-button" id="capture-button" disabled>التقط الصورة</button></div></div></dialog>
+  <dialog id="library-dialog" class="modal"><div class="modal-card library-card"><button class="modal-close" id="close-library" aria-label="إغلاق">×</button><div class="section-kicker">مساحة شخصية</div><h2>مكتبتي</h2><p>مسودات الاختبارات المحفوظة في هذا المتصفح.</p><div id="library-list" class="library-list"></div></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
